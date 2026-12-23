@@ -57,13 +57,13 @@
       <div class="page-container">
         <section class="hero">
           <div class="hero-chips">
-            <mdui-chip icon="memory" elevated>Layer 1 of 3</mdui-chip>
+            <mdui-chip icon="code" elevated>Rust (from scratch)</mdui-chip>
+            <mdui-chip icon="memory">x86-64 UEFI</mdui-chip>
             <mdui-chip icon="gavel">Apache License 2.0</mdui-chip>
-            <mdui-chip icon="rocket_launch">Early Development</mdui-chip>
           </div>
           <h1 class="hero-title">unoKernel</h1>
           <p class="hero-subtitle">
-            The foundational kernel layer used in the <strong>miloOS</strong> project. unoKernel sits directly on hardware and provides the low-level primitives that miloOS builds on top of.
+            Written from scratch in Rust for 64-bit x86 PCs with UEFI firmware. Not based on Linux, GNU, or any other kernel, and uses no third-party libraries.
           </p>
           <div class="hero-actions">
             <mdui-button variant="filled" icon="code" href="https://github.com/Milo-Organization/unoKernel" target="_blank" rel="noopener">View on GitHub</mdui-button>
@@ -73,21 +73,29 @@
 
         <section class="section">
           <div class="section-header">
-            <h2 class="section-title">Role in the Stack</h2>
-            <p class="section-description">Where unoKernel sits inside <code>unoKernel &gt; miloOS &gt; miloExperience DE</code>.</p>
+            <h2 class="section-title">What It Can Do</h2>
+            <p class="section-description">Early days: unoKernel boots in QEMU, though it cannot run programs yet and has not been tested on real hardware.</p>
           </div>
           <mdui-card variant="outlined" class="status-card">
             <mdui-list>
-              <mdui-list-item icon="memory" description="Manages low-level hardware access, execution, memory, and core system interfaces">
-                Hardware Abstraction &amp; Core Primitives
+              <mdui-list-item icon="check_circle" description="Boots directly from UEFI firmware without a separate boot loader">
+                Direct UEFI Boot
               </mdui-list-item>
               <mdui-divider></mdui-divider>
-              <mdui-list-item icon="security" description="Separates privileged kernel operations from user-space components in miloOS">
-                Isolation &amp; Execution Boundary
+              <mdui-list-item icon="check_circle" description="Takes over the machine cleanly from UEFI firmware">
+                Firmware Takeover
               </mdui-list-item>
               <mdui-divider></mdui-divider>
-              <mdui-list-item icon="layers" description="Exposes a clean foundation for miloOS services and, above that, miloExperience DE">
-                Foundation for Higher Layers
+              <mdui-list-item icon="check_circle" description="Prints text to the screen using its own font and to the serial port">
+                Screen &amp; Serial Output
+              </mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="check_circle" description="Catches CPU exceptions and reports what went wrong">
+                CPU Exception Handling
+              </mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="check_circle" description="Tracks free physical memory and allocates it in 4 KiB frames">
+                Physical Memory Allocator
               </mdui-list-item>
             </mdui-list>
           </mdui-card>
@@ -95,23 +103,63 @@
 
         <section class="section">
           <div class="section-header">
-            <h2 class="section-title">Repository &amp; Status</h2>
-            <p class="section-description">Current details from <code>Milo-Organization/unoKernel</code>.</p>
+            <h2 class="section-title">Source Layout</h2>
+            <p class="section-description">Key modules inside <code>Milo-Organization/unoKernel</code>.</p>
+          </div>
+          <mdui-card variant="filled" class="status-card">
+            <mdui-list>
+              <mdui-list-item icon="description" description="Startup, self tests, and panic handler">src/main.rs</mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="power_settings_new" description="Talks to UEFI firmware and shuts it down">src/uefi.rs</mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="memory" description="Segments, exceptions, and I/O ports">src/cpu/</mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="grid_view" description="Physical memory allocator (4 KiB frames)">src/frames.rs</mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="monitor" description="Text rendering on the screen and built-in font">src/screen.rs, src/screen/font.rs</mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="terminal" description="Serial port, print!, and println!">src/serial.rs, src/log.rs</mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="lock" description="Locks and boot-time globals">src/sync.rs</mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="play_arrow" description="Builds the kernel and boots it in QEMU (-Release, -Test)">tools/run.ps1</mdui-list-item>
+            </mdui-list>
+          </mdui-card>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Building &amp; Running</h2>
+            <p class="section-description">Requires Rust (rustup) and QEMU. The helper script is for Windows PowerShell.</p>
           </div>
           <mdui-card variant="elevated" class="tabs-card">
             <div class="tab-panel">
-              <h3>Current Status</h3>
-              <p>
-                Just getting started. The repository is live and licensed under the Apache License 2.0, with no kernel source code to build or run yet.
-              </p>
+              <h3>Run in QEMU</h3>
               <div class="code-box">
                 <code>git clone https://github.com/Milo-Organization/unoKernel.git</code>
                 <mdui-button-icon class="copy-btn" data-copy="git clone https://github.com/Milo-Organization/unoKernel.git" icon="content_copy" title="Copy command" aria-label="Copy unoKernel git clone command"></mdui-button-icon>
               </div>
+              <div class="code-box">
+                <code>cd unoKernel &amp;&amp; powershell -ExecutionPolicy Bypass -File tools\run.ps1</code>
+                <mdui-button-icon class="copy-btn" data-copy="cd unoKernel && powershell -ExecutionPolicy Bypass -File tools\run.ps1" icon="content_copy" title="Copy command" aria-label="Copy unoKernel run command"></mdui-button-icon>
+              </div>
               <p class="muted-note">
-                Licensed under Apache License 2.0. You can use, modify, and distribute it including commercially, with license and NOTICE attribution.
+                Add <code>-Release</code> for an optimized build, or <code>-Test</code> to run self tests without a window. Licensed under Apache License 2.0.
               </p>
             </div>
+          </mdui-card>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Contributors</h2>
+          </div>
+          <mdui-card variant="outlined" class="status-card">
+            <mdui-list>
+              <mdui-list-item icon="person" description="Main developer">rigatoni534</mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="person" description="Secondary developer">WeWaffles</mdui-list-item>
+            </mdui-list>
           </mdui-card>
         </section>
 
