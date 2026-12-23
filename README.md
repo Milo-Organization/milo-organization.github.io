@@ -15,3 +15,7 @@ Official GitHub Pages site for **miloOS** by [milo Organization](https://github.
 ## Built With
 
 - [MDUI 2](https://www.mdui.org/) (Material Design 3 Web Components)
+
+
+## Contributors
+rigatoni534
