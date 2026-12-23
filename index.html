@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" class="mdui-theme-auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiloOS — unoKernel &gt; MiloOS &gt; MiloExperience DE</title>
+  <meta name="description" content="MiloOS is an open-source operating system built by Milo Organization. Tech stack: unoKernel > MiloOS > MiloExperience DE.">
+
+  <!-- Google Fonts: Roboto & Material Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons" rel="stylesheet">
+
+  <!-- MDUI 2 (Material Design 3) -->
+  <link rel="stylesheet" href="https://unpkg.com/mdui@2/mdui.css">
+  <script src="https://unpkg.com/mdui@2/mdui.global.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <mdui-layout>
+    <!-- Top App Bar -->
+    <mdui-top-app-bar scroll-behavior="elevate" scroll-target="#main-content">
+      <mdui-button-icon id="menu-btn" icon="menu" class="mobile-only" aria-label="Open menu"></mdui-button-icon>
+      <mdui-top-app-bar-title>
+        <a href="#top" class="brand-link">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>MiloOS</span>
+        </a>
+      </mdui-top-app-bar-title>
+
+      <div class="nav-links desktop-only">
+        <mdui-button variant="text" href="#stack">Tech Stack</mdui-button>
+        <mdui-button variant="text" href="#components">Components</mdui-button>
+        <mdui-button variant="text" href="#status">Status</mdui-button>
+        <mdui-button variant="text" href="https://github.com/Milo-Organization" target="_blank" rel="noopener">GitHub</mdui-button>
+      </div>
+
+      <mdui-button-icon id="theme-toggle" icon="brightness_auto" title="Toggle theme (Auto / Light / Dark)" aria-label="Toggle theme"></mdui-button-icon>
+    </mdui-top-app-bar>
+
+    <!-- Mobile Navigation Drawer -->
+    <mdui-navigation-drawer id="nav-drawer" close-on-overlay-click>
+      <div class="drawer-header">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="drawer-title">Milo Organization</span>
+      </div>
+      <mdui-divider></mdui-divider>
+      <mdui-list>
+        <mdui-list-item href="#stack" icon="layers">Tech Stack</mdui-list-item>
+        <mdui-list-item href="#components" icon="widgets">Components</mdui-list-item>
+        <mdui-list-item href="#status" icon="flag">Status</mdui-list-item>
+        <mdui-divider></mdui-divider>
+        <mdui-list-item href="https://github.com/Milo-Organization" target="_blank" rel="noopener" icon="code">Milo Organization</mdui-list-item>
+        <mdui-list-item href="https://github.com/Milo-Organization/unoKernel" target="_blank" rel="noopener" icon="memory">unoKernel Repo</mdui-list-item>
+      </mdui-list>
+    </mdui-navigation-drawer>
+
+    <!-- Main Content -->
+    <mdui-layout-main id="main-content">
+      <div id="top" class="page-container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+          <div class="hero-chips">
+            <mdui-chip icon="rocket_launch" elevated>Early Development</mdui-chip>
+            <mdui-chip icon="gavel">Apache-2.0 (unoKernel)</mdui-chip>
+          </div>
+          <h1 class="hero-title">MiloOS</h1>
+          <p class="hero-subtitle">
+            A new operating system project by <strong>Milo Organization</strong>, designed as a clean, layered stack from kernel to desktop experience.
+          </p>
+          <div class="stack-pill" aria-label="MiloOS Tech Stack">
+            <span class="stack-node">unoKernel</span>
+            <mdui-icon name="chevron_right"></mdui-icon>
+            <span class="stack-node">MiloOS</span>
+            <mdui-icon name="chevron_right"></mdui-icon>
+            <span class="stack-node">MiloExperience DE</span>
+          </div>
+          <div class="hero-actions">
+            <mdui-button variant="filled" icon="layers" href="#stack">Explore Tech Stack</mdui-button>
+            <mdui-button variant="tonal" icon="open_in_new" href="https://github.com/Milo-Organization" target="_blank" rel="noopener">Milo Organization on GitHub</mdui-button>
+          </div>
+        </section>
+
+        <!-- Tech Stack Architecture Section -->
+        <section id="stack" class="section">
+          <div class="section-header">
+            <h2 class="section-title">Tech Stack</h2>
+            <p class="section-description">
+              MiloOS is structured into three distinct layers: <code>unoKernel &gt; MiloOS &gt; MiloExperience DE</code>.
+            </p>
+          </div>
+
+          <div class="pipeline-grid">
+            <mdui-card variant="elevated" class="stack-card">
+              <div class="card-top">
+                <div class="icon-badge primary">
+                  <mdui-icon name="memory"></mdui-icon>
+                </div>
+                <mdui-chip>Layer 1</mdui-chip>
+              </div>
+              <h3 class="card-title">unoKernel</h3>
+              <p class="card-text">
+                The foundational kernel layer used in the MiloOS project. Currently initialized as a public repository under the Apache License 2.0.
+              </p>
+              <div class="card-footer">
+                <mdui-button variant="text" end-icon="arrow_forward" href="https://github.com/Milo-Organization/unoKernel" target="_blank" rel="noopener">View Repository</mdui-button>
+              </div>
+            </mdui-card>
+
+            <div class="pipeline-arrow" aria-hidden="true">
+              <mdui-icon name="chevron_right"></mdui-icon>
+            </div>
+
+            <mdui-card variant="elevated" class="stack-card">
+              <div class="card-top">
+                <div class="icon-badge secondary">
+                  <mdui-icon name="dns"></mdui-icon>
+                </div>
+                <mdui-chip>Layer 2</mdui-chip>
+              </div>
+              <h3 class="card-title">MiloOS</h3>
+              <p class="card-text">
+                The core operating system layer built on top of unoKernel, tying together system services, runtime, and platform APIs.
+              </p>
+              <div class="card-footer">
+                <mdui-button variant="text" end-icon="arrow_forward" href="#components">Learn More</mdui-button>
+              </div>
+            </mdui-card>
+
+            <div class="pipeline-arrow" aria-hidden="true">
+              <mdui-icon name="chevron_right"></mdui-icon>
+            </div>
+
+            <mdui-card variant="elevated" class="stack-card">
+              <div class="card-top">
+                <div class="icon-badge tertiary">
+                  <mdui-icon name="desktop_windows"></mdui-icon>
+                </div>
+                <mdui-chip>Layer 3</mdui-chip>
+              </div>
+              <h3 class="card-title">MiloExperience DE</h3>
+              <p class="card-text">
+                The desktop environment sitting on top of MiloOS, focused on delivering the user interface, shell, and everyday desktop workflow.
+              </p>
+              <div class="card-footer">
+                <mdui-button variant="text" end-icon="arrow_forward" href="#components">Learn More</mdui-button>
+              </div>
+            </mdui-card>
+          </div>
+        </section>
+
+        <!-- Detailed Components Tabs -->
+        <section id="components" class="section">
+          <div class="section-header">
+            <h2 class="section-title">Components</h2>
+            <p class="section-description">
+              A closer look at each part of the MiloOS ecosystem.
+            </p>
+          </div>
+
+          <mdui-card variant="outlined" class="tabs-card">
+            <mdui-tabs value="unokernel" full-width>
+              <mdui-tab value="unokernel" icon="memory">unoKernel</mdui-tab>
+              <mdui-tab value="miloos" icon="dns">MiloOS</mdui-tab>
+              <mdui-tab value="miloexperience" icon="desktop_windows">MiloExperience DE</mdui-tab>
+
+              <mdui-tab-panel slot="panel" value="unokernel" class="tab-panel">
+                <h3>unoKernel</h3>
+                <p>
+                  The kernel repository for MiloOS is live at
+                  <a href="https://github.com/Milo-Organization/unoKernel" target="_blank" rel="noopener">Milo-Organization/unoKernel</a>.
+                  The project is just getting started—there is no kernel code to build or run yet.
+                </p>
+                <div class="code-box">
+                  <code>git clone https://github.com/Milo-Organization/unoKernel.git</code>
+                  <mdui-button-icon id="copy-clone" icon="content_copy" title="Copy command" aria-label="Copy git clone command"></mdui-button-icon>
+                </div>
+                <p class="muted-note">Licensed under Apache License 2.0.</p>
+              </mdui-tab-panel>
+
+              <mdui-tab-panel slot="panel" value="miloos" class="tab-panel">
+                <h3>MiloOS</h3>
+                <p>
+                  MiloOS is the operating system layer powered by <strong>unoKernel</strong>. It sits directly between the kernel and the
+                  <strong>MiloExperience DE</strong> desktop environment.
+                </p>
+                <mdui-chip icon="schedule">Repository &amp; code coming soon</mdui-chip>
+              </mdui-tab-panel>
+
+              <mdui-tab-panel slot="panel" value="miloexperience" class="tab-panel">
+                <h3>MiloExperience DE</h3>
+                <p>
+                  <strong>MiloExperience DE</strong> is the desktop environment layer of MiloOS, bringing the visual experience and desktop
+                  interaction on top of the OS.
+                </p>
+                <mdui-chip icon="schedule">Repository &amp; code coming soon</mdui-chip>
+              </mdui-tab-panel>
+            </mdui-tabs>
+          </mdui-card>
+        </section>
+
+        <!-- Project Status Section -->
+        <section id="status" class="section">
+          <div class="section-header">
+            <h2 class="section-title">Project Status</h2>
+            <p class="section-description">
+              Where things stand right now at Milo Organization.
+            </p>
+          </div>
+
+          <mdui-card variant="filled" class="status-card">
+            <mdui-list>
+              <mdui-list-item icon="check_circle" description="Public organization site live with Material Design 3 (MDUI 2)">
+                Milo Organization Website
+              </mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="check_circle" description="Milo-Organization/unoKernel initialized under Apache-2.0 (no kernel code yet)" href="https://github.com/Milo-Organization/unoKernel" target="_blank" rel="noopener">
+                unoKernel Repository
+              </mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="hourglass_empty" description="Core OS layer planned on top of unoKernel">
+                MiloOS System Layer
+              </mdui-list-item>
+              <mdui-divider></mdui-divider>
+              <mdui-list-item icon="hourglass_empty" description="Desktop environment planned on top of MiloOS">
+                MiloExperience DE
+              </mdui-list-item>
+            </mdui-list>
+          </mdui-card>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <mdui-divider></mdui-divider>
+          <div class="footer-content">
+            <p class="footer-text">
+              &copy; 2026 <strong>Milo Organization</strong> &middot; Built with <strong>MDUI 2</strong> (Material Design 3)
+            </p>
+            <div class="footer-links">
+              <mdui-button variant="text" href="https://github.com/Milo-Organization" target="_blank" rel="noopener">GitHub Org</mdui-button>
+              <mdui-button variant="text" href="https://github.com/Milo-Organization/unoKernel" target="_blank" rel="noopener">unoKernel</mdui-button>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </mdui-layout-main>
+  </mdui-layout>
+
+  <script>
+    // Apply a Material 3 seed color using MDUI 2
+    if (window.mdui && typeof window.mdui.setColorScheme === 'function') {
+      window.mdui.setColorScheme('#6750A4');
+    }
+
+    // Mobile drawer toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const navDrawer = document.getElementById('nav-drawer');
+    if (menuBtn && navDrawer) {
+      menuBtn.addEventListener('click', () => {
+        navDrawer.open = !navDrawer.open;
+      });
+      navDrawer.querySelectorAll('mdui-list-item[href^="#"]').forEach((item) => {
+        item.addEventListener('click', () => {
+          navDrawer.open = false;
+        });
+      });
+    }
+
+    // Theme toggle (auto -> light -> dark -> auto)
+    const themeToggle = document.getElementById('theme-toggle');
+    const themes = [
+      { value: 'auto', icon: 'brightness_auto', label: 'Theme: Auto' },
+      { value: 'light', icon: 'light_mode', label: 'Theme: Light' },
+      { value: 'dark', icon: 'dark_mode', label: 'Theme: Dark' },
+    ];
+    let themeIndex = 0;
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        themeIndex = (themeIndex + 1) % themes.length;
+        const next = themes[themeIndex];
+        if (window.mdui && typeof window.mdui.setTheme === 'function') {
+          window.mdui.setTheme(next.value);
+        }
+        themeToggle.icon = next.icon;
+        themeToggle.title = next.label;
+      });
+    }
+
+    // Copy git clone command
+    const copyBtn = document.getElementById('copy-clone');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('git clone https://github.com/Milo-Organization/unoKernel.git');
+          if (window.mdui && typeof window.mdui.snackbar === 'function') {
+            window.mdui.snackbar({ message: 'Copied clone command to clipboard' });
+          }
+        } catch {
+          if (window.mdui && typeof window.mdui.snackbar === 'function') {
+            window.mdui.snackbar({ message: 'Copy failed — please copy manually' });
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
