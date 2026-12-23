@@ -1,10 +1,15 @@
-# Milo Organization Website
+# milo Organization Website
 
-Official GitHub Pages site for **MiloOS** by [Milo Organization](https://github.com/Milo-Organization).
+Official GitHub Pages site for **miloOS** by [milo Organization](https://github.com/Milo-Organization).
 
 ## Tech Stack
 
-`unoKernel > MiloOS > MiloExperience DE`
+`unoKernel > miloOS > miloExperience DE`
+
+## Repositories
+
+- [unoKernel](https://github.com/Milo-Organization/unoKernel)
+- [miloOS](https://github.com/Milo-Organization/miloOS)
 
 ## Built With
 
