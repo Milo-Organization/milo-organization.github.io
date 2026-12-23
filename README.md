@@ -19,4 +19,5 @@ Official GitHub Pages site for **miloOS** by [milo Organization](https://github.
 
 ## Contributors
 WeWaffles
+
 rigatoni534
