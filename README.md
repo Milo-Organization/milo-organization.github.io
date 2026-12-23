@@ -10,6 +10,7 @@ Official GitHub Pages site for **miloOS** by [milo Organization](https://github.
 
 - [unoKernel](https://github.com/Milo-Organization/unoKernel)
 - [miloOS](https://github.com/Milo-Organization/miloOS)
+- [miloExperienceDE](https://github.com/Milo-Organization/miloExperienceDE)
 
 ## Built With
 
