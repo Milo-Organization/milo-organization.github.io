@@ -18,6 +18,4 @@ Official GitHub Pages site for **miloOS** by [milo Organization](https://github.
 
 
 ## Contributors
-WeWaffles - Main developer
-
-rigatoni534 - Secondary developer
+rigatoni534 - Main developer
